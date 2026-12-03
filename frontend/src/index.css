@@ -6,7 +6,7 @@ body {
   margin: 0;
   background-color: #0f0d1a;
   color: #e9e6f5;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: sans-serif;
 }
 
 #root {
