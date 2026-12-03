@@ -1,5 +1,4 @@
-import Concert from "../models/Concerts.js";
-import Band from "../models/Bands.js";
+import * as concertService from "../services/concertService.js";
 
 class ConcertController {
   async getAll(req, res) {
@@ -19,7 +18,7 @@ class ConcertController {
         filter.name = name;
       }
 
-      const concerts = await Concert.find(filter).populate("band");
+      const concerts = await concertService.getAll(filter);
 
       res.json({
         message: "success",
@@ -36,7 +35,7 @@ class ConcertController {
   async getById(req, res) {
     try {
       const id = req.params.id;
-      const concert = await Concert.findById(id).populate("band");
+      const concert = await concertService.getById(id);
 
       if (!concert) {
         return res.status(404).json({
@@ -64,7 +63,7 @@ class ConcertController {
         return res.status(400).send("Faltan parametros obligatorios");
       }
 
-      const bandExists = await Band.findById(band);
+      const bandExists = await concertService.getBandById(band);
 
       if (!bandExists) {
         return res.status(404).json({
@@ -72,7 +71,7 @@ class ConcertController {
         });
       }
 
-      const concert = await Concert.create({
+      const concert = await concertService.create({
         name,
         date,
         city,
@@ -102,7 +101,7 @@ class ConcertController {
         return res.status(400).send("Faltan parametros obligatorios");
       }
 
-      const bandExists = await Band.findById(band);
+      const bandExists = await concertService.getBandById(band);
 
       if (!bandExists) {
         return res.status(404).json({
@@ -110,11 +109,14 @@ class ConcertController {
         });
       }
 
-      const concert = await Concert.findByIdAndUpdate(
-        id,
-        { name, date, city, venue, price, band },
-        { new: true, runValidators: true },
-      );
+      const concert = await concertService.update(id, {
+        name,
+        date,
+        city,
+        venue,
+        price,
+        band,
+      });
 
       if (!concert) {
         return res.status(404).json({
@@ -137,7 +139,7 @@ class ConcertController {
   async delete(req, res) {
     try {
       const id = req.params.id;
-      const concert = await Concert.findByIdAndDelete(id);
+      const concert = await concertService.remove(id);
 
       if (!concert) {
         return res.status(404).json({
