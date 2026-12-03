@@ -22,6 +22,8 @@ function Nav() {
 
         {autenticado ? (
           <>
+            <NavLink to="/conciertos/nuevo">Sumar concierto</NavLink>
+
             <span className="nav-user">Hola, {user?.name}</span>
 
             <button className="btn btn-outline btn-small" onClick={cerrarSesion}>
@@ -31,7 +33,6 @@ function Nav() {
         ) : (
           <>
             <NavLink to="/login">Iniciar sesión</NavLink>
-
             <NavLink to="/register">Registrarme</NavLink>
           </>
         )}

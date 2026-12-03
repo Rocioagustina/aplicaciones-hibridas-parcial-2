@@ -9,6 +9,8 @@ import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
 import Bandas from "./pages/Bandas";
 import Conciertos from "./pages/Conciertos";
+import ProtectedRoute from "./components/ProtectedRoute";
+import NuevoConcierto from "./pages/NuevoConcierto";
 
 function App() {
   return (
@@ -20,9 +22,14 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="*" element={<NotFound />} />
           <Route path="/bandas" element={<Bandas />} />
           <Route path="/conciertos" element={<Conciertos />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/conciertos/nuevo" element={<NuevoConcierto />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
