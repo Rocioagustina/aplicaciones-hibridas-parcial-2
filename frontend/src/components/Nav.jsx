@@ -1,18 +1,43 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
-function Nav(){
-    return (
-        <header className="nav">
-            <Link to='/' className="nav-logo">🎸 Conciertos</Link>
+function Nav() {
+  const { user, autenticado, logout } = useAuth();
+  const navigate = useNavigate();
 
-            <nav className="nav-links">
-                <NavLink to='/bandas'>Bandas</NavLink>
-                <NavLink to='/conciertos'>Conciertos</NavLink>
-                <NavLink to='/login'>Iniciar sesión</NavLink>
-                <NavLink to='/register'>Registrarme</NavLink>
-            </nav>
-        </header>
-    )
+  function cerrarSesion() {
+    logout();
+    navigate("/login");
+  }
+
+  return (
+    <header className="nav">
+      <Link to="/" className="nav-logo">
+        🎸 Conciertos
+      </Link>
+
+      <nav className="nav-links">
+        <NavLink to="/bandas">Bandas</NavLink>
+        <NavLink to="/conciertos">Conciertos</NavLink>
+
+        {autenticado ? (
+          <>
+            <span className="nav-user">Hola, {user?.name}</span>
+
+            <button className="btn btn-outline btn-small" onClick={cerrarSesion}>
+              Cerrar sesión
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink to="/login">Iniciar sesión</NavLink>
+
+            <NavLink to="/register">Registrarme</NavLink>
+          </>
+        )}
+      </nav>
+    </header>
+  );
 }
 
 export default Nav;

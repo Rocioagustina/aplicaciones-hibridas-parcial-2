@@ -6,10 +6,16 @@
   flex: 1;
 }
 
-h1 { margin: 6px 0 12px; }
-h2 { margin-top: 32px; }
+h1 {
+  margin: 6px 0 12px;
+}
+h2 {
+  margin-top: 32px;
+}
 
-.muted { color: #a9a3c4; }
+.muted {
+  color: #a9a3c4;
+}
 
 .error {
   background-color: rgba(239, 83, 80, 0.15);
@@ -66,8 +72,13 @@ h2 { margin-top: 32px; }
   text-decoration: none;
 }
 
-.btn:hover { background-color: #ad1457; }
-.btn:disabled { opacity: 0.6; cursor: default; }
+.btn:hover {
+  background-color: #ad1457;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 
 .btn-outline {
   background-color: transparent;
@@ -75,14 +86,18 @@ h2 { margin-top: 32px; }
   border-color: #ffffff80;
 }
 
-.btn-outline:hover { background-color: #ffffff1a; }
+.btn-outline:hover {
+  background-color: #ffffff1a;
+}
 
 .btn-danger {
   background-color: #c62828;
   border-color: #c62828;
 }
 
-.btn-danger:hover { background-color: #b71c1c; }
+.btn-danger:hover {
+  background-color: #b71c1c;
+}
 
 .btn-small {
   padding: 4px 10px;
@@ -94,7 +109,9 @@ h2 { margin-top: 32px; }
   padding: 60px 0;
 }
 
-.hero h1 { font-size: 2.6rem; }
+.hero h1 {
+  font-size: 2.6rem;
+}
 
 .hero-actions {
   display: flex;
@@ -144,7 +161,9 @@ h2 { margin-top: 32px; }
   padding: 20px;
   color: #e9e6f5;
   text-decoration: none;
-  transition: transform 0.2s, border-color 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
 }
 
 a.card:hover {
@@ -152,8 +171,12 @@ a.card:hover {
   border-color: #ff4081;
 }
 
-.card h3 { margin: 10px 0 4px; }
-.card p { margin: 4px 0; }
+.card h3 {
+  margin: 10px 0 4px;
+}
+.card p {
+  margin: 4px 0;
+}
 
 .badge {
   display: inline-block;
@@ -210,7 +233,9 @@ select:focus {
   border-color: #ff4081;
 }
 
-.form .btn { margin-top: 12px; }
+.form .btn {
+  margin-top: 12px;
+}
 
 .footer {
   background-color: #08070f;
@@ -220,9 +245,91 @@ select:focus {
   color: #a9a3c4;
 }
 
-.footer p { margin: 4px 0; }
+.footer p {
+  margin: 4px 0;
+}
 
 .footer-names {
   color: white;
   font-weight: 600;
+}
+
+/* Páginas de autenticación */
+
+.auth-page {
+  max-width: 500px;
+  padding-top: 32px;
+  padding-bottom: 40px;
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-eyebrow {
+  color: #ff80ab;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.auth-heading h1 {
+  font-size: 2.3rem;
+  margin-bottom: 12px;
+}
+
+.auth-subtitle {
+  color: #a9a3c4;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.auth-card {
+  background: linear-gradient(145deg, #1b1730, #151122);
+  border: 1px solid #3c2b50;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.auth-card input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.auth-card .btn {
+  width: 100%;
+  padding: 13px 18px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.auth-switch {
+  text-align: center;
+  color: #a9a3c4;
+  font-size: 0.9rem;
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.auth-switch a {
+  color: #ff80ab;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 22px;
+  }
+
+  .auth-heading h1 {
+    font-size: 1.9rem;
+  }
 }
