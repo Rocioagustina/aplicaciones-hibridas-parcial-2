@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
 import { obtenerBandas } from "../service/api.js";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Bandas() {
   const [bandas, setBandas] = useState([]);
   const [error, setError] = useState("");
+  const { autenticado } = useAuth();
 
   useEffect(() => {
     async function getBandas() {
@@ -22,6 +25,7 @@ function Bandas() {
   return (
     <section>
       <h1>Bandas</h1>
+      {autenticado && <Link to="/bandas/nueva" className="btn">+ Nueva banda</Link>}
       <p className="muted">Explorá las bandas de nuestra agenda.</p>
 
       {error && <p className="error">{error}</p>}

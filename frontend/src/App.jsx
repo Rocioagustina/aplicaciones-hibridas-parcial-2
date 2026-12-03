@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
-
+import ProtectedRoute from "./components/ProtectedRoute";
+import BandForm from "./pages/BandForm";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -23,6 +24,9 @@ function App() {
           <Route path="*" element={<NotFound />} />
           <Route path="/bandas" element={<Bandas />} />
           <Route path="/conciertos" element={<Conciertos />} />
+          <Route element={<ProtectedRoute />}>
+          <Route path="/bandas/nueva" element={<BandForm />} />
+        </Route>
         </Routes>
       </main>
 
